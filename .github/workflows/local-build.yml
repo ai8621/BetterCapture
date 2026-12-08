@@ -1,6 +1,7 @@
 name: local-build
 
 # Personal unsigned build. Does not notarize and does not use Apple secrets.
+# Target is Intel x86_64. The macos-26 runner itself is arm64 and cross-compiles.
 on:
   workflow_dispatch:
 
@@ -25,26 +26,43 @@ jobs:
       - name: Build
         run: |
           set -euo pipefail
-          xcodebuild build             -project BetterCapture.xcodeproj             -scheme BetterCapture             -configuration Release             -destination 'platform=macOS,arch=arm64'             -derivedDataPath "$RUNNER_TEMP/DerivedData"             CODE_SIGNING_ALLOWED=NO             CODE_SIGNING_REQUIRED=NO             CODE_SIGN_IDENTITY=""
+          xcodebuild build \
+            -project BetterCapture.xcodeproj \
+            -scheme BetterCapture \
+            -configuration Release \
+            -destination 'platform=macOS,arch=x86_64' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            ARCHS=x86_64 \
+            ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
 
       - name: Ad-hoc sign and zip
         run: |
           set -euo pipefail
           APP=$(find "$RUNNER_TEMP/DerivedData/Build/Products" -name 'BetterCapture.app' -type d | head -1)
           test -n "$APP"
+          BIN="$APP/Contents/MacOS/BetterCapture"
+          file "$BIN"
+          file "$BIN" | grep -q 'x86_64'
+          if file "$BIN" | grep -q 'arm64'; then
+            echo "refusing arm64 binary"
+            exit 1
+          fi
           ENTITLEMENTS=$(find BetterCapture -name '*.entitlements' | head -1)
           if [ -n "$ENTITLEMENTS" ]; then
             codesign --force --deep --sign - --entitlements "$ENTITLEMENTS" "$APP"
           else
             codesign --force --deep --sign - "$APP"
           fi
-          ditto -c -k --keepParent "$APP" BetterCapture-unsigned.zip
+          ditto -c -k --keepParent "$APP" BetterCapture-unsigned-x86_64.zip
           codesign -dv "$APP"
 
       - name: Upload unsigned app
         uses: actions/upload-artifact@v4
         with:
-          name: BetterCapture-unsigned
-          path: BetterCapture-unsigned.zip
+          name: BetterCapture-unsigned-x86_64
+          path: BetterCapture-unsigned-x86_64.zip
           if-no-files-found: error
           retention-days: 14
