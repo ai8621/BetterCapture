@@ -9,6 +9,13 @@ import AppKit
 import SwiftUI
 
 @main
+enum BetterCaptureMain {
+    static func main() {
+        AppLanguage.bootstrap()
+        BetterCaptureApp.main()
+    }
+}
+
 struct BetterCaptureApp: App {
     /// Stored properties are initialized in declaration order, so declaring this first moves
     /// the sandboxed preferences over before the recorder or Sparkle read any settings

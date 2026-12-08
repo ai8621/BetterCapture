@@ -488,13 +488,13 @@ final class AreaSelectionView: NSView {
         let container = NSView()
 
         let confirm = makeActionButton(
-            title: "Confirm",
+            title: UIText.string("Confirm"),
             textColor: .systemGreen,
             action: #selector(confirmButtonClicked)
         )
 
         let cancel = makeActionButton(
-            title: "Cancel",
+            title: UIText.string("Cancel"),
             textColor: .systemRed,
             action: #selector(cancelButtonClicked)
         )

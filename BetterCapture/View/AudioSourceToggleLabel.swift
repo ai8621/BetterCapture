@@ -13,7 +13,7 @@ struct AudioSourceToggleLabel: View {
 
     var body: some View {
         HStack {
-            Text(title)
+            Text(l10n: title)
             Spacer()
             if isEnabled {
                 AudioLevelIndicator(spectrum: spectrum)

@@ -31,7 +31,7 @@ struct SettingsView: View {
                     navigation.visit(pane)
                 } label: {
                     Label {
-                        Text(pane.rawValue)
+                        Text(l10n: pane.rawValue)
                             .bold(pane == navigation.current)
                     } icon: {
                         SettingsSidebarIcon(pane: pane)
@@ -74,7 +74,7 @@ struct SettingsView: View {
                     CommandLineSettingsView(settings: settings)
                 }
             }
-            .navigationTitle(navigation.current.rawValue)
+            .navigationTitle(Text(l10n: navigation.current.rawValue))
             .toolbar {
                 ToolbarItemGroup(placement: .navigation) {
                     Button("Back", systemImage: "chevron.left") {
@@ -160,7 +160,7 @@ struct VideoSettingsView: View {
             Section("Recording") {
                 Picker("Frame Rate", selection: $settings.frameRate) {
                     ForEach(FrameRate.allCases) { rate in
-                        Text(rate.displayName).tag(rate)
+                        Text(l10n: rate.displayName).tag(rate)
                     }
                 }
 
@@ -187,7 +187,7 @@ struct VideoSettingsView: View {
 
                 Picker("Quality", selection: $settings.videoQuality) {
                     ForEach(VideoQuality.allCases) { quality in
-                        Text(quality.rawValue).tag(quality)
+                        Text(l10n: quality.rawValue).tag(quality)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -317,6 +317,10 @@ struct GeneralSettingsView: View {
     @Bindable var settings: SettingsStore
     @Bindable var updaterService: UpdaterService
 
+    private var languageSelection: Binding<AppLanguage> {
+        Binding(get: { AppLanguage.current }, set: { AppLanguage.select($0) })
+    }
+
     /// Formats the output directory path for display
     private var displayPath: String {
         let path = settings.outputDirectory.path(percentEncoded: false)
@@ -331,9 +335,19 @@ struct GeneralSettingsView: View {
     var body: some View {
         Form {
             Section {
+                Picker("Language", selection: languageSelection) {
+                    Text("Follow System").tag(AppLanguage.system)
+                    Text(verbatim: "简体中文").tag(AppLanguage.zhHans)
+                    Text(verbatim: "English").tag(AppLanguage.english)
+                }
+            } footer: {
+                SettingsFooter("BetterCapture restarts to apply the language.")
+            }
+
+            Section {
                 Picker("Layout", selection: $settings.layoutMode) {
                     ForEach(LayoutMode.allCases) { mode in
-                        Text(mode.label).tag(mode)
+                        Text(l10n: mode.label).tag(mode)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -386,8 +400,8 @@ struct GeneralSettingsView: View {
     /// Opens an NSOpenPanel to select a custom output directory
     private func selectOutputDirectory() {
         let panel = NSOpenPanel()
-        panel.title = "Select Output Directory"
-        panel.message = "Choose where recordings will be saved"
+        panel.title = UIText.string("Select Output Directory")
+        panel.message = UIText.string("Choose where recordings will be saved")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true

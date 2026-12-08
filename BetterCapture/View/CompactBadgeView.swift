@@ -229,7 +229,7 @@ private struct CompactBadgeAudioTile: View {
             VStack(spacing: 4) {
                 AudioLevelIndicator(spectrum: spectrum, isDimmed: isPaused)
                     .frame(width: 48, height: 22)
-                Text(title)
+                Text(l10n: title)
                     .font(.caption)
                     .lineLimit(1)
             }
@@ -254,7 +254,7 @@ private struct CompactBadgeTile: View {
             Image(systemName: systemImage)
                 .font(.title2)
                 .foregroundStyle(tint)
-            Text(title)
+            Text(l10n: title)
                 .font(.caption)
                 .lineLimit(1)
         }

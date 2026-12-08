@@ -25,7 +25,7 @@ struct SectionHeader: View {
     let title: String
 
     var body: some View {
-        Text(title)
+        Text(l10n: title)
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -65,7 +65,7 @@ struct MenuBarToggle<Accessory: View>: View {
 
     var body: some View {
         HStack {
-            Text(name)
+            Text(l10n: name)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(isDisabled ? .secondary : .primary)
             Spacer()
@@ -145,11 +145,11 @@ struct MenuBarExpandablePicker<SelectionValue: Hashable & Equatable>: View {
                 }
             } label: {
                 HStack {
-                    Text(name)
+                    Text(l10n: name)
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.primary)
                     Spacer()
-                    Text(currentLabel)
+                    Text(l10n: currentLabel)
                         .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                     Image(systemName: "chevron.right")
@@ -214,11 +214,11 @@ struct PickerOptionRow: View {
         Button(action: onSelect) {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(label)
+                    Text(l10n: label)
                         .font(.system(size: 13))
                         .foregroundStyle(isDisabled ? .tertiary : .primary)
                     if isDisabled, let message = disabledMessage {
-                        Text(message)
+                        Text(l10n: message)
                             .font(.system(size: 10))
                             .foregroundStyle(.tertiary)
                     }
@@ -272,7 +272,7 @@ struct DeviceRow: View {
                 }
 
                 // Name
-                Text(name)
+                Text(l10n: name)
                     .font(.system(size: 13))
                     .foregroundStyle(.primary)
 
@@ -323,7 +323,7 @@ struct MicrophoneExpandablePicker: View {
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.primary)
                     Spacer()
-                    Text(currentLabel)
+                    Text(l10n: currentLabel)
                         .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                     Image(systemName: "chevron.right")
@@ -406,7 +406,7 @@ struct MenuBarExpandableSection<Content: View>: View {
                 }
             } label: {
                 HStack {
-                    Text(title)
+                    Text(l10n: title)
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.primary)
                     Spacer()
@@ -589,7 +589,7 @@ struct CameraExpandablePicker: View {
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.primary)
                     Spacer()
-                    Text(currentLabel)
+                    Text(l10n: currentLabel)
                         .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                     Image(systemName: "chevron.right")

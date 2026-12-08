@@ -14,7 +14,7 @@ struct SettingsFooter: View {
     }
 
     var body: some View {
-        Label(text, systemImage: "info.circle")
+        Label(LocalizedStringKey(text), systemImage: "info.circle")
             .font(.callout)
             .foregroundStyle(.secondary)
     }

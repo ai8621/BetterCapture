@@ -1,0 +1,5 @@
+/* Simplified Chinese */
+
+"NSCameraUsageDescription" = "BetterCapture 需要使用摄像头，以便在录屏时显示演示者叠层。";
+"NSMicrophoneUsageDescription" = "BetterCapture 需要使用麦克风，以便在录屏时同时录下声音。";
+"NSScreenCaptureUsageDescription" = "BetterCapture 需要屏幕录制权限，才能录下屏幕上的内容。";

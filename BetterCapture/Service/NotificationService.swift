@@ -55,7 +55,7 @@ final class NotificationService: NSObject {
         // Action to show recording in Finder
         let showInFinderAction = UNNotificationAction(
             identifier: NotificationIdentifier.actionShowInFinder,
-            title: "Show in Finder",
+            title: UIText.string("Show in Finder"),
             options: [.foreground]
         )
 
@@ -101,8 +101,8 @@ final class NotificationService: NSObject {
     /// - Parameter fileURL: The URL of the saved recording file
     func sendRecordingSavedNotification(fileURL: URL) {
         send(
-            title: "Recording Saved",
-            body: "Your recording has been saved to \(fileURL.lastPathComponent)",
+            title: UIText.string("Recording Saved"),
+            body: UIText.format("Your recording has been saved to %@", fileURL.lastPathComponent),
             category: NotificationIdentifier.categoryRecordingSaved,
             folderURL: fileURL.deletingLastPathComponent()
         )
@@ -112,8 +112,8 @@ final class NotificationService: NSObject {
     /// - Parameter fileURL: The URL of the saved recording file
     func sendRecordingMissingVideoNotification(fileURL: URL) {
         send(
-            title: "Recording Saved Without Video",
-            body: "No video was captured. Only audio was saved to \(fileURL.lastPathComponent)",
+            title: UIText.string("Recording Saved Without Video"),
+            body: UIText.format("No video was captured. Only audio was saved to %@", fileURL.lastPathComponent),
             category: NotificationIdentifier.categoryRecordingSaved,
             folderURL: fileURL.deletingLastPathComponent()
         )
@@ -126,7 +126,7 @@ final class NotificationService: NSObject {
     /// - Parameter error: The error that prevented the recording from starting
     func sendRecordingStartFailedNotification(error: Error) {
         send(
-            title: "Can't Start Recording",
+            title: UIText.string("Can't Start Recording"),
             body: error.localizedDescription,
             category: NotificationIdentifier.categoryRecordingFailed
         )
@@ -136,8 +136,8 @@ final class NotificationService: NSObject {
     /// - Parameter error: The error that caused the recording to fail
     func sendRecordingFailedNotification(error: Error) {
         send(
-            title: "Recording Failed",
-            body: "Your recording could not be saved: \(error.localizedDescription)",
+            title: UIText.string("Recording Failed"),
+            body: UIText.format("Your recording could not be saved: %@", error.localizedDescription),
             category: NotificationIdentifier.categoryRecordingFailed
         )
     }
@@ -147,11 +147,10 @@ final class NotificationService: NSObject {
     /// The video recording continues, so this is reported without stopping anything.
     /// - Parameter error: The error that prevented system audio capture, if any
     func sendSystemAudioFailedNotification(error: Error?) {
-        let reason = error.map { ": \($0.localizedDescription)" } ?? ""
-
         send(
-            title: "System Audio Not Recorded",
-            body: "Recording continues without system audio\(reason)",
+            title: UIText.string("System Audio Not Recorded"),
+            body: error.map { UIText.format("Recording continues without system audio: %@", $0.localizedDescription) }
+                ?? UIText.string("Recording continues without system audio"),
             category: NotificationIdentifier.categoryRecordingFailed
         )
     }
@@ -159,11 +158,10 @@ final class NotificationService: NSObject {
     /// Sends a notification when recording stopped unexpectedly
     /// - Parameter error: Optional error that caused the stop
     func sendRecordingStoppedNotification(error: Error?) {
-        let reason = error.map { ": \($0.localizedDescription)" } ?? ""
-
         send(
-            title: "Recording Stopped",
-            body: "Recording stopped unexpectedly\(reason)",
+            title: UIText.string("Recording Stopped"),
+            body: error.map { UIText.format("Recording stopped unexpectedly: %@", $0.localizedDescription) }
+                ?? UIText.string("Recording stopped unexpectedly"),
             category: NotificationIdentifier.categoryRecordingFailed
         )
     }

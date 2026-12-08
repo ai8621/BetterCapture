@@ -62,13 +62,13 @@ private struct CommandLineToolStatusRow: View {
             }
         case .otherCopy(let path):
             LabeledContent("Status") {
-                Text("bettercapture runs another copy at \(path)")
+                Text(verbatim: UIText.format("bettercapture runs another copy at %@", path))
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
             }
         case .linkBlocked:
             LabeledContent("Status") {
-                Text("\(CommandLineToolInstaller.linkURL.path(percentEncoded: false)) already exists and isn't BetterCapture's. Remove it, or run the tool by its full path.")
+                Text(verbatim: UIText.format("%@ already exists and isn't BetterCapture's. Remove it, or run the tool by its full path.", CommandLineToolInstaller.linkURL.path(percentEncoded: false)))
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
             }
@@ -78,7 +78,7 @@ private struct CommandLineToolStatusRow: View {
                     Text("Not found in your PATH")
                         .foregroundStyle(.secondary)
                 }
-                Text("Add this line to \(toolService.pathSetup.file), then open a new terminal window:")
+                Text(verbatim: UIText.format("Add this line to %@, then open a new terminal window:", toolService.pathSetup.file))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Text(toolService.pathSetup.line)

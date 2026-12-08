@@ -181,7 +181,7 @@ struct MenuBarActionButton: View {
                             .foregroundStyle(isDisabled ? Color.gray.opacity(0.3) : accentColor.opacity(0.8))
                     }
                 }
-                Text(title)
+                Text(l10n: title)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(isDisabled ? Color.gray.opacity(0.5) : Color.primary)
                 Spacer()
@@ -227,7 +227,12 @@ struct ContentSelectionButton: View {
     }
 
     private var buttonLabel: String {
-        hasActiveSelection ? "Change \(mode.label.split(separator: " ").last, default: "Content")..." : "\(mode.label)..."
+        switch (hasActiveSelection, mode) {
+        case (false, .pickContent): "Pick Content..."
+        case (false, .selectArea): "Select Area..."
+        case (true, .pickContent): "Change Content..."
+        case (true, .selectArea): "Change Area..."
+        }
     }
 
     var body: some View {
@@ -249,7 +254,7 @@ struct ContentSelectionButton: View {
                                 .foregroundStyle(hasActiveSelection ? .white : .primary)
                         }
 
-                        Text(buttonLabel)
+                        Text(l10n: buttonLabel)
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(.primary)
 
@@ -398,7 +403,7 @@ struct PermissionRow: View {
                     .foregroundStyle(isGranted ? .green : .red)
                     .font(.system(size: 12))
 
-                Text(title)
+                Text(l10n: title)
                     .font(.system(size: 12))
                     .foregroundStyle(.primary)
 

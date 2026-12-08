@@ -1,0 +1,50 @@
+name: local-build
+
+# Personal unsigned build. Does not notarize and does not use Apple secrets.
+on:
+  workflow_dispatch:
+
+jobs:
+  unsigned-app:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          set -euo pipefail
+          if [ -d /Applications/Xcode_26.0.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.0.app
+          elif [ -d /Applications/Xcode_26.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.app
+          fi
+          xcodebuild -version
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          xcodebuild build             -project BetterCapture.xcodeproj             -scheme BetterCapture             -configuration Release             -destination 'platform=macOS,arch=arm64'             -derivedDataPath "$RUNNER_TEMP/DerivedData"             CODE_SIGNING_ALLOWED=NO             CODE_SIGNING_REQUIRED=NO             CODE_SIGN_IDENTITY=""
+
+      - name: Ad-hoc sign and zip
+        run: |
+          set -euo pipefail
+          APP=$(find "$RUNNER_TEMP/DerivedData/Build/Products" -name 'BetterCapture.app' -type d | head -1)
+          test -n "$APP"
+          ENTITLEMENTS=$(find BetterCapture -name '*.entitlements' | head -1)
+          if [ -n "$ENTITLEMENTS" ]; then
+            codesign --force --deep --sign - --entitlements "$ENTITLEMENTS" "$APP"
+          else
+            codesign --force --deep --sign - "$APP"
+          fi
+          ditto -c -k --keepParent "$APP" BetterCapture-unsigned.zip
+          codesign -dv "$APP"
+
+      - name: Upload unsigned app
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterCapture-unsigned
+          path: BetterCapture-unsigned.zip
+          if-no-files-found: error
+          retention-days: 14
